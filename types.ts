@@ -10,6 +10,7 @@ export interface Item {
   createdAt: string;
   collectionTitle?: string;
   collectionType?: string; 
+  rating?: string;
 }
 
 export interface Collection {

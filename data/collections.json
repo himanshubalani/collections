@@ -57,7 +57,7 @@
           "image": "https://books.google.co.in/books/content?id=feWfzgEACAAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
           "type": "BOOKS",
           "description": "A practical guide to time management and decision-making, exploring how to fix faulty thinking, identify what is truly worth doing, and confidently say 'hell yeah' or 'no' to maximize daily productivity and eliminate unwanted obligations.",
-          "author": "Siverrs Derek",
+          "author": "Derek Sivers",
           "createdAt": "2024-08-28T06:19:09.695Z"
         },
         {
@@ -213,36 +213,12 @@
           "createdAt": "2025-01-27T14:52:34.707Z"
         },
         {
-          "id": "3d62e612-4667-46b7-b435-472fd4183f94",
-          "title": "Building a Fleet Management System with ToolJetDB",
-          "url": "https://blog.tooljet.com/building-a-fleet-management-system-with-tooljetdb/",
-          "image": "https://blog.tooljet.com/wp-content/uploads/2024/12/Frame-2087329060-1.png",
-          "type": "LINKS",
-          "createdAt": "2025-01-27T14:52:25.823Z"
-        },
-        {
-          "id": "58a854cd-bc0e-4077-a1b1-764d125819ea",
-          "title": "Retool Review: Complete Analysis of Low-Code Platform",
-          "url": "https://blog.tooljet.com/retool-review/",
-          "image": "https://blog.tooljet.com/wp-content/uploads/2023/11/retool-review-1.png",
-          "type": "LINKS",
-          "createdAt": "2025-01-27T14:52:13.522Z"
-        },
-        {
           "id": "d930dda6-4133-43ed-8f49-1cf0aad4707c",
           "title": "Top 7 AI Tools to Enhance Your Engineering Workflow",
           "url": "https://blog.tooljet.com/top-7-ai-tools-to-enhance-your-engineering-workflow/",
           "image": "https://blog.tooljet.com/wp-content/uploads/2024/12/tooljet-ai-tools-blog-2.png",
           "type": "LINKS",
           "createdAt": "2025-01-27T14:52:02.308Z"
-        },
-        {
-          "id": "5038c53c-ea61-4f8e-87e8-c3a6303b36b1",
-          "title": "Top 10 Database Management Platforms to Use in 2025 - ToolJet",
-          "url": "https://blog.tooljet.com/top-10-database-management-platforms-to-use-in-2025-tooljet/",
-          "image": "https://blog.tooljet.com/wp-content/uploads/2024/12/Blog-banner-DBMS.png",
-          "type": "LINKS",
-          "createdAt": "2025-01-27T14:51:53.801Z"
         },
         {
           "id": "078673f1-fa5d-42a0-9615-69d7a9618a64",
@@ -253,70 +229,12 @@
           "createdAt": "2025-01-27T14:51:40.687Z"
         },
         {
-          "id": "b39f747b-4c94-4488-8d02-ccb18e9648a7",
-          "title": "Mendix vs ToolJet: A Comparison",
-          "url": "https://blog.tooljet.com/mendix-platform-vs-tooljet/",
-          "image": "https://blog.tooljet.com/wp-content/uploads/2024/12/tooljet-v-mendix.png",
+          "id": "95e38710-94dc-4478-99a9-481c9e252c2e",
+          "title": "Read more at Technical Writing Portfolio",
+          "url": "https://himanshubalani.notion.site/My-Work-ToolJet-15022caf97e080d6850dd24468de50f7",
+          "image": "https://himanshubalani.notion.site/image/attachment%3A6800f284-8d07-411a-98c0-a328815d51f9%3Atooljet_(1).png?table=block&id=15022caf-97e0-80d6-850d-d24468de50f7&spaceId=e9d559ac-9e06-432e-ab98-1a5b2c4dc77c&width=2000&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl",
           "type": "LINKS",
-          "createdAt": "2025-01-27T14:51:31.312Z"
-        },
-        {
-          "id": "f2f4ca23-f37c-4049-8496-b1c5d63880a0",
-          "title": "Which Low-Code Platform to choose? Appian vs ToolJet",
-          "url": "https://blog.tooljet.com/appian-software-vs-tooljet/",
-          "image": "https://blog.tooljet.com/wp-content/uploads/2024/11/Appian-vs-ToolJet.png",
-          "type": "LINKS",
-          "createdAt": "2025-01-27T14:51:21.993Z"
-        }
-      ]
-    },
-    {
-      "id": "COLHBABNPLMONM8KMCBBNNRMJNMEMK",
-      "title": "Himanshu mentioned in videos",
-      "type": "VIDEOS",
-      "createdAt": "2025-07-11T06:11:07.671Z",
-      "updatedAt": "2025-07-11T06:17:17.232Z",
-      "itemsCount": 5,
-      "items": [
-        {
-          "id": "a42f5f92-3090-4835-98e4-ff9cf4905319",
-          "title": "Online Judging | TechThrusters May Monthly Challenge",
-          "url": "https://www.youtube.com/live/0x5m0K-82Rw?si=9JOJYevXBBnHKWaH&t=4087",
-          "image": "https://i.ytimg.com/vi/0x5m0K-82Rw/hqdefault.jpg",
-          "type": "VIDEOS",
-          "createdAt": "2025-07-11T06:17:17.232Z"
-        },
-        {
-          "id": "a77843e1-6bc7-419b-8319-e0956a7594df",
-          "title": "✂️ Mary and Jacklyn like my redesign",
-          "url": "https://youtube.com/clip/UgkxzAhYPjFTCdaDzwjp-4SvA2-cuYOaWpUk?si=wV6fZQ7wLCLbhgs8",
-          "image": "https://i.ytimg.com/vi/Y9WqSeFJYyU/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGH8gFyhKMA8=&rs=AOn4CLCWJn92zGcnjKQjdc2BGibfhjWEYA",
-          "type": "VIDEOS",
-          "createdAt": "2025-07-11T06:13:53.232Z"
-        },
-        {
-          "id": "edca631e-71d6-4536-a350-24cc214c459b",
-          "title": "✂️ Ryan and Mary showcase my Design, PS: I won a swag drop.",
-          "url": "https://youtube.com/clip/UgkxYNicg4-eSQaR8Xz_TGaVPM4gWW7cO_qC?si=Jl1y3TqVTWlDv0O6",
-          "image": "https://i.ytimg.com/vi/Ywe5JgzmmAU/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGH8gWigoMA8=&rs=AOn4CLAn9E0DcLeyhehbW8DHaop-QypvMg",
-          "type": "VIDEOS",
-          "createdAt": "2025-07-11T06:13:41.642Z"
-        },
-        {
-          "id": "0393be60-1c58-40ab-a7b2-889f8c9a15db",
-          "title": "✂️ I win GHW Security Opening Ceremony Surprise Surprise!",
-          "url": "https://youtube.com/clip/UgkxKnwdjeHbtt59plTPjX99kD8dfX5V7bFZ?si=b_Z7KSWHqGsW3U4B",
-          "image": "https://i.ytimg.com/vi/0ex5OyQvVQM/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgVShVMA8=&rs=AOn4CLCJ_xQlnbUzAwLrxBi1yHtCj1350A",
-          "type": "VIDEOS",
-          "createdAt": "2025-07-11T06:13:28.448Z"
-        },
-        {
-          "id": "1e45504b-cfc8-4186-b50e-8d7df54de950",
-          "title": "✂️ The Studio Andrew replies to my comment in a video",
-          "url": "https://youtube.com/clip/UgkxUgVSUq5sBVPYRmOgJc7quel95cUj5GpQ?si=LstXbkKztqCfdQ1O",
-          "image": "https://i.ytimg.com/vi/0oL_IT4hJp8/maxresdefault.jpg",
-          "type": "VIDEOS",
-          "createdAt": "2025-07-11T06:11:08.460Z"
+          "createdAt": "2026-01-27T14:52:57.426Z"
         }
       ]
     }

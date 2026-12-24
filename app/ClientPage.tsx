@@ -1,7 +1,7 @@
 // app/ClientPage.tsx
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import rawData from "../data/collections.json";
 import { UserData, Item } from "../types";
 import { TYPE_THEME } from "../lib/utils";
@@ -13,6 +13,71 @@ import { BookCard, ListItem, MovieCard, LetterboxdProfileCard } from "./componen
 import Footer from "./components/Footer";
 
 const data: UserData = rawData as unknown as UserData;
+const LETTERBOXD_PROXY_URL = process.env.NEXT_PUBLIC_LETTERBOXD_PROXY_URL;
+
+function formatStars(rating?: string): string {
+  const num = Number(rating);
+  if (!num || Number.isNaN(num)) return "";
+
+  const full = Math.floor(num);
+  const half = num % 1 >= 0.5 ? "½" : "";
+  return "★".repeat(full) + half;
+}
+
+function extractReview(rawHtml: string): string {
+  const doc = new DOMParser().parseFromString(rawHtml, "text/html");
+
+  const firstEm = doc.querySelector("p > em");
+  if (firstEm?.textContent?.toLowerCase().includes("contain spoilers")) {
+    firstEm.parentElement?.remove();
+  }
+
+  doc.querySelectorAll("img").forEach((img) => {
+    const paragraph = img.closest("p");
+    if (paragraph && paragraph.textContent?.trim() === "") paragraph.remove();
+    else img.remove();
+  });
+
+  const clean = (doc.body.textContent ?? "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+
+  return clean.length > 150 ? clean.slice(0, 150).trimEnd() + "…" : clean;
+}
+
+function parseLetterboxdXml(xmlText: string): Item[] {
+  const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+  if (doc.querySelector("parsererror")) return [];
+
+  const nodes = Array.from(doc.querySelectorAll("item"));
+
+  return nodes
+    .map((node) => {
+      const watchedDate =
+        node.getElementsByTagName("letterboxd:watchedDate")[0]?.textContent ?? "";
+      const filmTitle =
+        node.getElementsByTagName("letterboxd:filmTitle")[0]?.textContent ?? "";
+      const memberRating =
+        node.getElementsByTagName("letterboxd:memberRating")[0]?.textContent ?? "";
+      const descriptionHtml = node.querySelector("description")?.textContent ?? "";
+      const link = node.querySelector("link")?.textContent ?? "";
+      const guid = node.querySelector("guid")?.textContent ?? link;
+      const poster = descriptionHtml.match(/src="([^"]+)"/)?.[1] ?? "";
+
+      return {
+        id: guid,
+        title: filmTitle,
+        url: link,
+        image: poster,
+        type: "MOVIES",
+        rating: formatStars(memberRating),
+        description: extractReview(descriptionHtml),
+        createdAt: watchedDate,
+      };
+    })
+    .filter((item) => item.title)
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
+    .slice(0, 4);
+}
 
 export default function ClientPage({ initialMovies }: { initialMovies: Item[] }) {
   const { mounted, theme, toggleTheme } = useTheme();
@@ -25,7 +90,28 @@ export default function ClientPage({ initialMovies }: { initialMovies: Item[] })
   const [pillBgLight, setPillBgLight] = useState(TYPE_THEME.ALL.bg.light);
   const [pillBgDark, setPillBgDark] = useState(TYPE_THEME.ALL.bg.dark);
   
-  const [letterboxdMovies] = useState<Item[]>(initialMovies);
+  const [letterboxdMovies, setLetterboxdMovies] = useState<Item[]>(initialMovies);
+
+  useEffect(() => {
+    if (!LETTERBOXD_PROXY_URL) return;
+
+    const controller = new AbortController();
+
+    fetch(LETTERBOXD_PROXY_URL, { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error(`Letterboxd proxy returned ${res.status}`);
+        return res.text();
+      })
+      .then((xml) => {
+        const latest = parseLetterboxdXml(xml);
+        if (latest.length > 0) setLetterboxdMovies(latest);
+      })
+      .catch(() => {
+        // Keep the build-time `initialMovies` when the refresh fails.
+      });
+
+    return () => controller.abort();
+  }, []);
 
   const handleFilterChange = (value: string) => {
     setSelectedFilter(value);
@@ -124,7 +210,7 @@ export default function ClientPage({ initialMovies }: { initialMovies: Item[] })
                     </div>
 
                     {isMoviesSection ? (
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
                         {items.map(item => <MovieCard key={item.id} item={item} />)}
                         
                         <LetterboxdProfileCard profileUrl="https://letterboxd.com/himanshubalani" />

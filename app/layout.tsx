@@ -26,7 +26,7 @@ export const metadata: Metadata = {
       {
         url: '/opengraph-image.png',
         width: 1200,
-        height: 400,
+        height: 630,
         alt: 'Himanshu Balani — Collections Preview Image',
       },
     ],

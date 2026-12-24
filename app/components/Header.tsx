@@ -2,13 +2,15 @@
 import Image from "next/image";
 import { ArrowUpRight, Sun, Moon } from "lucide-react";
 import { UserData } from "../../types";
+import NowPlaying from "./NowPlaying";
 
 export default function Header({ user, mounted, theme, toggleTheme }: { user: UserData["user"], mounted: boolean, theme: string, toggleTheme: () => void }) {
 	return (
-		<header className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-4 mb-8">
+		<header className="flex flex-col gap-5 mb-8">
+		<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-4">
 		{/* Profile Section */}
 		<div className="flex items-center gap-3.5">
-		<div className="size-16 sm:size-20 rounded-full border-2 border-black dark:border-white/20 flex-shrink-0 overflow-hidden relative transition-all duration-200">
+		<div className="size-16 sm:size-20 rounded-full border-2 border-black dark:border-white/20 shrink-0 overflow-hidden relative transition-all duration-200">
 		<Image
 		src="https://dqy38fnwh4fqs.cloudfront.net/UH6A8N9K6BRJDRK297GA67REAGEL/h6a8n9k6brjdrk297ga67reagel-profile.webp"
 		alt={`${user.firstName} ${user.lastName}`}
@@ -40,6 +42,15 @@ export default function Header({ user, mounted, theme, toggleTheme }: { user: Us
 		<ArrowUpRight className="size-3.5 stroke-[2.5]" />
 		</a>
 		<a
+		href={`https://x.com/${user.profileHandle}5`}
+		target="_blank"
+		rel="noreferrer"
+		className="flex items-center justify-center gap-1.5 white-space: nowrap text-overflow: ellipsis; text-sm px-3 py-2 sm:py-1.5 rounded-lg font-medium text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 border border-black/10 sm:border-transparent dark:border-white/10 sm:dark:border-transparent transition-colors duration-150 active:scale-[0.96] flex-1 sm:flex-none"
+		>
+		X
+		<ArrowUpRight className="size-3.5 stroke-[2.5]" />
+		</a>
+		<a
 		href={`https://peerlist.io/${user.profileHandle}`}
 		target="_blank"
 		rel="noreferrer"
@@ -56,6 +67,9 @@ export default function Header({ user, mounted, theme, toggleTheme }: { user: Us
 		{mounted && theme === "dark" ? <Sun className="size-4 stroke-[2.5]" /> : <Moon className="size-4 stroke-[2.5]" />}
 		</button>
 		</nav>
+		</div>
+
+		<NowPlaying />
 		</header>
 	);
 }
